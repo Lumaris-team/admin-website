@@ -41,7 +41,7 @@ a { color: var(--accent); }
 .boot { text-align: center; }
 
 /* Controls: 44 px high, comfortable with a finger. */
-button, input {
+button, input, select {
   font: inherit; color: inherit; min-height: 44px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--raised);
 }
 button { padding: 0 16px; font-weight: 560; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: border-color .15s, background-color .15s; }
@@ -53,7 +53,9 @@ button.quiet:hover { color: var(--text); background: var(--raised); }
 button.danger:hover { color: var(--bad); }
 button[aria-pressed="true"] { color: var(--accent); }
 button[aria-pressed="true"] .icon { fill: currentColor; }
-input { width: 100%; padding: 0 14px; font-size: 16px; }
+input, select { width: 100%; padding: 0 14px; font-size: 16px; }
+select { padding-right: 8px; }
+.field select { font-weight: 400; }
 input::placeholder { color: var(--soft); opacity: 1; }
 input[type="file"] { padding: 9px 10px; }
 .field { display: grid; gap: 6px; font-weight: 560; }
@@ -218,3 +220,35 @@ dialog.sheet section { display: grid; gap: 10px; margin-top: 18px; }
   #toast { bottom: calc(76px + env(safe-area-inset-bottom)); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Global client update (Workers page) */
+.create-panel { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+.create-form { display: grid; gap: 16px; margin: 18px 0; }
+.create-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.create-grid .field { display: grid; align-content: start; gap: 6px; font-weight: 560; }
+.create-grid input, .create-grid select { width: 100%; min-width: 0; }
+.create-minor-check { display: flex; align-items: center; gap: 9px; }
+.create-minor-check input { width: 18px; height: 18px; }
+.create-minor-reason, .create-cloudflare-choice { display: grid; gap: 6px; font-weight: 560; }
+.create-panel > .update-bar { margin: 18px 0 10px; }
+.create-panel progress[data-state="done"]::-webkit-progress-value { background: var(--good); }
+.create-panel progress[data-state="done"]::-moz-progress-bar { background: var(--good); }
+.create-panel progress[data-state="error"]::-webkit-progress-value { background: var(--bad); }
+.create-panel progress[data-state="error"]::-moz-progress-bar { background: var(--bad); }
+.update-panel { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+.update-controls { display: grid; grid-template-columns: minmax(200px, 320px) minmax(200px, 1fr); gap: 14px; margin: 16px 0 18px; }
+.update-account, .update-reason { display: grid; gap: 6px; font-weight: 560; }
+.update-bar { display: flex; align-items: center; gap: 14px; }
+.update-bar progress { flex: 1; height: 8px; }
+.update-percent { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 48px; text-align: right; }
+.update-detail { min-height: 1.3em; margin-top: 10px; }
+.update-panel p[role="status"] { margin-top: 6px; }
+.update-panel progress[data-state="done"]::-webkit-progress-value { background: var(--good); }
+.update-panel progress[data-state="done"]::-moz-progress-bar { background: var(--good); }
+.update-panel progress[data-state="error"]::-webkit-progress-value { background: var(--bad); }
+.update-panel progress[data-state="error"]::-moz-progress-bar { background: var(--bad); }
+.update-panel progress[data-state="done"], .update-panel progress[data-state="error"] { height: 8px; }
+@media (max-width: 720px) {
+  .create-grid { grid-template-columns: 1fr; }
+  .update-controls { grid-template-columns: 1fr; }
+}

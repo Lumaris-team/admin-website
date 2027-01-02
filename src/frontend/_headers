@@ -9,3 +9,17 @@
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+# Unversioned admin UI assets: short private cache with revalidation.
+/styles/*
+  ! Cache-Control
+  Cache-Control: private, max-age=300, must-revalidate
+
+/lib/*
+  ! Cache-Control
+  Cache-Control: private, max-age=300, must-revalidate
+
+/pages/*
+  ! Cache-Control
+  Cache-Control: private, max-age=300, must-revalidate
