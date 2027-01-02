@@ -1,6 +1,6 @@
 {
+  // Fichiers seulement. En-têtes de sécurité : src/frontend/_headers.
   "name": "admin-website",
-  "main": "src/index.ts",
   "compatibility_date": "2026-07-19",
   "account_id": "5b6797aa57ca0f90cef50399ebbdda59",
 
@@ -12,15 +12,6 @@
   ],
 
   "assets": {
-    "run_worker_first": true,
-    "directory": "./src/frontend",
-    "binding": "ASSETS"
-  },
-
-  "observability": {
-    "enabled": true,
-    "head_sampling_rate": 1,
-    "logs": { "enabled": true, "head_sampling_rate": 1, "invocation_logs": false },
-    "traces": { "enabled": false }
+    "directory": "./src/frontend"
   }
 }
